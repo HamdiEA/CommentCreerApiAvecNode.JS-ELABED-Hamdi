@@ -1,0 +1,35 @@
+{  ETAPE 14
+  // Fichier de configuration pour Nodemon
+  // Nodemon redémarre automatiquement l’application quand un fichier surveillé change
+  
+  "watch": ["src"], 
+  // Dossiers à surveiller : ici, "src" (le code source)
+  // Si un fichier dans "src" est modifié, Nodemon redémarre le serveur
+  
+  "ext": "ts", 
+  //  Extensions de fichiers à surveiller : ici uniquement les fichiers TypeScript (.ts)
+  
+  "exec": "ts-node -r dotenv/config src/index.ts" 
+  //  Commande à exécuter :
+  // 1. ts-node → exécute directement les fichiers TypeScript sans les compiler
+  // 2. -r dotenv/config → charge automatiquement les variables d'environnement du fichier .env
+  // 3. src/index.ts → fichier principal à lancer (point d'entrée du projet)
+}
+ETAPE 15
+{
+  "scripts": {
+    "start": "node dist/index.js",
+    // Script de production
+    // Exécute le fichier compilé en JavaScript dans le dossier "dist"
+    // Utile après avoir compilé le TypeScript avec "tsc"
+
+    "dev": "nodemon src/index.ts",
+    // Script de développement
+    // Lance Nodemon pour surveiller les changements dans les fichiers TypeScript
+    // Redémarre automatiquement l'application à chaque modification
+
+    "build": "tsc"
+    // Script de compilation
+    // Compile tout le code TypeScript (.ts) en JavaScript (.js) dans le dossier "dist"
+  }
+}
